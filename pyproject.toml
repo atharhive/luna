@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "luna-pipeline"
+version = "1.0.0"
+description = "Luna: smartphone capture to a measurable, walkable, auditable indoor twin"
+requires-python = ">=3.10"
+dependencies = []
+
+[project.optional-dependencies]
+gpu = [
+  "torch>=2.4",
+  "torchvision",
+  "open3d>=0.18",
+  "numpy",
+  "opencv-python-headless",
+]
+
+[project.scripts]
+luna = "luna.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["python"]

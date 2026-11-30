@@ -1,0 +1,84 @@
+{
+  "id": "fixture-studio",
+  "name": "Luna Fixture Studio",
+  "units": "m",
+  "up": "Y",
+  "bounds": {
+    "min": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "max": [
+      9.0,
+      2.9,
+      6.0
+    ]
+  },
+  "provenance": {
+    "kind": "fixture",
+    "synthetic": true,
+    "note": "Procedurally authored test twin. Not a capture, not a reconstruction."
+  },
+  "scale": {
+    "metric": true,
+    "confidence_m": 0.0,
+    "method": "authored",
+    "note": "Fixture geometry is exact by construction. A captured twin reports a measured tolerance here."
+  },
+  "assets": {
+    "structure": {
+      "path": "structure.json",
+      "bytes": 12967,
+      "sha256": "51bd5b61d62b9d897a3d1551e92408a4d82efbd9ff4241dd5abf9e132853a8a4"
+    },
+    "mesh": {
+      "path": "collision.glb",
+      "bytes": 38784,
+      "sha256": "61dd3e432455a2b8deb855ce004041c2c4db32a578680b4e2d182f196674aad6",
+      "triangles": 314,
+      "vertices": 942
+    },
+    "splats": {
+      "path": "scene.ply",
+      "bytes": 6783586,
+      "sha256": "74e825f25c66c728e2f04d9ef15ef6877de16f4c08057e24cd61e4b863d3ff32",
+      "count": 99752,
+      "format": "ply-3dgs"
+    }
+  },
+  "stages": [
+    {
+      "stage": "author-fixture",
+      "ms": 0
+    },
+    {
+      "stage": "write-structure",
+      "ms": 1
+    },
+    {
+      "stage": "bake-collision-mesh",
+      "ms": 2
+    },
+    {
+      "stage": "rasterise-splats (99,752)",
+      "ms": 919
+    }
+  ],
+  "pipeline": {
+    "name": "luna-pipeline",
+    "version": "1.0.0",
+    "backend": "fixture"
+  },
+  "stats": {
+    "rooms": 3,
+    "walls": 5,
+    "objects": 11,
+    "pois": 10,
+    "splats": 99752,
+    "triangles": 314
+  },
+  "build_ms": 948,
+  "schema": "luna.package/1",
+  "created": "2026-11-30T16:01:06Z"
+}
