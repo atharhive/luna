@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Security vulnerability
+    url: https://github.com/atharhive/luna/security/advisories/new
+    about: Report privately. Do not open a public issue for a vulnerability.
+  - name: Question or design discussion
+    url: https://github.com/atharhive/luna/discussions
+    about: Ask about the twin, the audit rules, the pipeline or a capture.
