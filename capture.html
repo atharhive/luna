@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Luna capture</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/src/styles.css" />
+    <link rel="stylesheet" href="/src/capture.css" />
+  </head>
+  <body class="capture">
+    <header class="cap-bar">
+      <div class="brand">
+        <span class="mark" aria-hidden="true"></span>
+        <span class="word">LUNA</span>
+        <span class="tag">capture</span>
+      </div>
+      <div class="cap-status" id="cap-status">idle</div>
+    </header>
+
+    <main class="cap-main">
+      <div class="cap-stage">
+        <video id="preview" playsinline muted></video>
+        <canvas id="overlay"></canvas>
+        <div class="cap-reticle" aria-hidden="true"></div>
+        <div class="cap-flash" id="flash"></div>
+
+        <div class="cap-hud">
+          <div class="hud-cell"><span>accepted</span><b id="hud-accepted">0</b></div>
+          <div class="hud-cell"><span>rejected</span><b id="hud-rejected">0</b></div>
+          <div class="hud-cell"><span>rate</span><b id="hud-rate">0</b></div>
+          <div class="hud-cell"><span>time</span><b id="hud-time">0:00</b></div>
+        </div>
+
+        <div class="cap-warning hidden" id="cap-warning"></div>
+      </div>
+
+      <aside class="cap-panel">
+        <div class="panel-kicker">STANDARD OPERATING PROCEDURE</div>
+        <h1 class="panel-title" id="step-title">Perimeter walk</h1>
+        <p class="panel-sub" id="step-body">
+          Walk the room with your back to the wall, camera level. Keep the far wall in frame and overlap each
+          pass by half.
+        </p>
+
+        <ol class="steps" id="steps"></ol>
+
+        <div class="cap-actions">
+          <button class="btn primary" id="btn-record">Start capture</button>
+          <button class="btn" id="btn-skip">Skip step</button>
+        </div>
+
+        <div class="cap-log-wrap">
+          <div class="panel-kicker">FRAME LOG</div>
+          <div class="cap-log" id="cap-log"></div>
+        </div>
+
+        <div class="cap-actions">
+          <button class="btn" id="btn-export" disabled>Export take</button>
+        </div>
+
+        <p class="note" id="cap-note">
+          Nothing leaves this device until you export. The take is one WebM plus a JSON of accepted frames with
+          sharpness, exposure and motion scores.
+        </p>
+      </aside>
+    </main>
+
+    <script type="module" src="/src/capture.js"></script>
+  </body>
+</html>
