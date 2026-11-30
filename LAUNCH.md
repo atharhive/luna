@@ -27,10 +27,13 @@ for this launch; the existing good-first-issue items and open pull requests were
    <https://github.com/atharhive/luna/settings>, scroll to Social preview, upload
    `assets/images/social-preview.png` (1280x640).
 2. **Pin the repository** on the profile next to the other Namma Space work.
-3. **Optional: a demo video.** The ten-minute script in `docs/DEMO.md` is the spine. A 90 second
+3. **Redeploy the Pages build.** Pages serves the committed `gh-pages` branch, so the social
+   metadata added to `index.html` reaches the live demo only after the next build is published:
+   `npm run build`, then publish `dist/` to `gh-pages`. The viewer itself does not change.
+4. **Optional: a demo video.** The ten-minute script in `docs/DEMO.md` is the spine. A 90 second
    cut of the tape-measure beat (pick a jamb, measure, compare) is the strongest asset. Attach it
    to the release and add it under the hero image.
-4. **Optional: split the bundle.** The viewer ships about 1.16 MB gzipped in one chunk. Manual
+5. **Optional: split the bundle.** The viewer ships about 1.16 MB gzipped in one chunk. Manual
    chunks or a dynamic import for the viewer would fix it, and is the largest remaining
    engineering item before a public post.
 
