@@ -7,3 +7,6 @@ frames/
 frames_v2/
 .env
 .env.*
+packages/*/.work/
+__pycache__/
+*.pyc
