@@ -1,269 +1,115 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Namma Space — 3D Spatial Digital Twin & Indoor Navigation Engine</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="stylesheet" href="./src/style.css" />
-</head>
-<body class="bg-slate-950 text-slate-100 overflow-hidden select-none">
-  <!-- 3D Canvas Container -->
-  <div id="canvas-container" class="absolute inset-0 w-full h-full"></div>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Luna: the measurable twin</title>
+    <meta name="description" content="Luna turns a phone walkthrough into a metrically grounded, walkable, auditable indoor twin." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/src/styles.css" />
+  </head>
+  <body>
+    <canvas id="stage" aria-label="3D twin viewport"></canvas>
 
-  <!-- Reticle for First Person -->
-  <div id="crosshair" class="pointer-events-none absolute inset-0 m-auto w-2 h-2 rounded-full border border-cyan-400 bg-cyan-400/40 hidden"></div>
-
-  <!-- Top Glass Bar -->
-  <header class="absolute top-4 left-4 right-4 flex flex-wrap items-center justify-between gap-3 pointer-events-none z-20">
-    <div class="pointer-events-auto flex items-center gap-3 backdrop-blur-xl bg-slate-900/85 border border-slate-700/60 rounded-2xl px-4 py-2.5 shadow-2xl">
-      <div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-cyan-500 via-indigo-500 to-purple-600 flex items-center justify-center font-extrabold text-white text-sm shadow-lg shadow-cyan-500/25">
-        NS
+    <header id="topbar">
+      <div class="brand">
+        <span class="mark" aria-hidden="true"></span>
+        <span class="word">LUNA</span>
+        <span class="tag">measurable twin</span>
       </div>
-      <div>
-        <div class="flex items-center gap-2">
-          <h1 class="font-extrabold text-sm tracking-tight text-white">Namma Space Twin</h1>
-          <span class="px-2 py-0.5 text-[10px] font-semibold tracking-wider uppercase rounded-full bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">Live 60 FPS</span>
-          <span class="px-2 py-0.5 text-[10px] font-semibold tracking-wider uppercase rounded-full bg-indigo-500/15 text-indigo-400 border border-indigo-500/30">IIT Bombay × Juspay</span>
-        </div>
-        <p class="text-[11px] text-slate-400 font-mono">Dormitory Unit Alpha-04 • Spatial Computing Engine v3.0</p>
+
+      <div class="pkg">
+        <span id="pkg-name">loading</span>
+        <span id="pkg-badge" class="badge">…</span>
       </div>
-    </div>
 
-    <!-- Center Render Layer Mode Selector -->
-    <div class="pointer-events-auto flex items-center p-1 rounded-2xl backdrop-blur-xl bg-slate-900/85 border border-slate-700/60 shadow-2xl">
-      <button id="btn-layer-solid" class="px-3 py-1.5 rounded-xl text-xs font-bold transition-all bg-cyan-500/20 text-cyan-300 border border-cyan-500/40 flex items-center gap-1.5">
-        <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
-        PBR Solid
-      </button>
-      <button id="btn-layer-splat" class="px-3 py-1.5 rounded-xl text-xs font-bold transition-all text-slate-400 hover:text-white flex items-center gap-1.5">
-        <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="3"/><circle cx="19" cy="5" r="2"/><circle cx="5" cy="19" r="2"/><circle cx="19" cy="19" r="2"/><circle cx="5" cy="5" r="2"/></svg>
-        Gaussian Splats (65k)
-      </button>
-      <button id="btn-layer-navmesh" class="px-3 py-1.5 rounded-xl text-xs font-bold transition-all text-slate-400 hover:text-white flex items-center gap-1.5">
-        <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/><path d="M9 21V9"/></svg>
-        NavMesh & Collision
-      </button>
-    </div>
+      <div class="metrics" aria-live="off">
+        <div class="metric"><span>fps</span><b id="m-fps">–</b></div>
+        <div class="metric"><span>splats</span><b id="m-splats">–</b></div>
+        <div class="metric"><span>scale</span><b id="m-scale">–</b></div>
+        <div class="metric"><span>navmesh</span><b id="m-nav">–</b></div>
+      </div>
+    </header>
 
-    <!-- Right Camera Modes & Diagnostics -->
-    <div class="pointer-events-auto flex items-center gap-2">
-      <!-- Nav Mode Toggle -->
-      <div class="flex items-center p-1 rounded-2xl backdrop-blur-xl bg-slate-900/85 border border-slate-700/60 shadow-2xl">
-        <button id="btn-mode-fp" class="px-3 py-1.5 rounded-xl text-xs font-bold transition-all bg-cyan-500/20 text-cyan-300 border border-cyan-500/40 flex items-center gap-1.5">
-          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="10"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="M2 12h2"/><path d="M20 12h2"/></svg>
-          Walkthrough (WASD)
+    <nav id="rail" aria-label="Viewer controls">
+      <div class="rail-group" role="group" aria-label="Layers">
+        <button class="rail-btn is-active" data-layer="splat" title="Photometric splats (1)">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z" /><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5" /></svg>
+          <span>Splat</span>
         </button>
-        <button id="btn-mode-orbit" class="px-3 py-1.5 rounded-xl text-xs font-bold transition-all text-slate-400 hover:text-white flex items-center gap-1.5">
-          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/></svg>
-          Dollhouse Orbit
+        <button class="rail-btn" data-layer="structure" title="Structure (2)">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V9l8-5 8 5v11" /><path d="M9 20v-6h6v6" /></svg>
+          <span>Shell</span>
+        </button>
+        <button class="rail-btn" data-layer="nav" title="Navigation mesh (3)">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17l6-10 6 6 6-6" /><path d="M3 17h18" stroke-dasharray="2 3" /></svg>
+          <span>Nav</span>
         </button>
       </div>
 
-      <!-- Quick Metrics HUD -->
-      <div class="hidden xl:flex items-center gap-3 px-3 py-2 rounded-2xl backdrop-blur-xl bg-slate-900/85 border border-slate-700/60 font-mono text-xs shadow-2xl">
-        <div class="text-slate-400">FPS: <span id="stat-fps" class="text-emerald-400 font-bold">60</span></div>
-        <div class="text-slate-400">Coord: <span id="stat-pos" class="text-cyan-400 font-bold">[0.0, 1.65, 0.0]</span></div>
+      <div class="rail-sep" role="separator"></div>
+
+      <div class="rail-group" role="group" aria-label="Tools">
+        <button class="rail-btn" data-tool="measure" title="Measure (M)">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 16L16 3l5 5L8 21z" /><path d="M7 12l2 2M10 9l2 2M13 6l2 2" /></svg>
+          <span>Measure</span>
+        </button>
+        <button class="rail-btn" data-tool="audit" title="Audit (A)">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v6c0 4.2-2.9 7.6-7 9-4.1-1.4-7-4.8-7-9V6l7-3z" /><path d="M9 12l2 2 4-4" /></svg>
+          <span>Audit</span>
+        </button>
+        <button class="rail-btn" data-tool="route" title="Route (R)">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="6" r="2.4" /><circle cx="18" cy="18" r="2.4" /><path d="M6 8.5v4a3.5 3.5 0 003.5 3.5H15" /></svg>
+          <span>Route</span>
+        </button>
+        <button class="rail-btn" data-tool="places" title="Places (P)">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-5.6 7-11a7 7 0 10-14 0c0 5.4 7 11 7 11z" /><circle cx="12" cy="10" r="2.4" /></svg>
+          <span>Places</span>
+        </button>
       </div>
 
-      <!-- Upload Capture Button -->
-      <button id="btn-open-upload" class="pointer-events-auto px-3.5 py-2 rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-400 hover:to-teal-500 text-white font-extrabold text-xs transition-all shadow-lg shadow-emerald-500/25 flex items-center gap-2 border border-emerald-400/40">
-        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
-        <span>Upload & Reconstruct</span>
+      <div class="rail-sep" role="separator"></div>
+
+      <button class="rail-btn" id="btn-ar" title="AR (needs a WebXR device)">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8V4h4M20 8V4h-4M4 16v4h4M20 16v4h-4" /><path d="M9 12h6" /></svg>
+        <span>AR</span>
       </button>
+    </nav>
 
-      <!-- Download 3D Twin (.PLY) Button -->
-      <button id="btn-download-ply" class="pointer-events-auto px-3 py-2 rounded-2xl bg-slate-800/90 hover:bg-slate-700 text-cyan-300 font-extrabold text-xs transition-all shadow-lg shadow-slate-800/40 flex items-center gap-1.5 border border-cyan-500/30">
-        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-        <span>Export .PLY</span>
-      </button>
-    </div>
-  </header>
+    <aside id="panel" class="panel" aria-live="polite">
+      <div id="panel-body"></div>
+    </aside>
 
-  <!-- Left Floating POI Directory & Tools -->
-  <aside class="absolute top-24 left-4 w-72 pointer-events-auto backdrop-blur-xl bg-slate-900/90 border border-slate-700/60 rounded-2xl p-4 shadow-2xl z-20 flex flex-col gap-3">
-    <div class="flex items-center justify-between pb-2 border-b border-slate-800">
-      <div class="flex items-center gap-2">
-        <span class="w-2.5 h-2.5 rounded-full bg-cyan-400 animate-pulse"></span>
-        <h2 class="text-xs font-bold uppercase tracking-wider text-slate-200">Spatial POI Index</h2>
-      </div>
-      <span class="text-[10px] font-mono px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-400 border border-emerald-500/20 font-bold">Round 2 Ready</span>
+    <div id="hint">Drag to look · WASD to walk · Shift to move faster</div>
+    <div id="crosshair" class="hidden"></div>
+
+    <div id="map-wrap">
+      <canvas id="minimap" width="240" height="180"></canvas>
+      <div class="map-label"><span id="map-room">—</span></div>
     </div>
 
-    <!-- POI List -->
-    <div id="poi-list" class="space-y-1.5 max-h-52 overflow-y-auto pr-1">
-      <!-- Injected via JS -->
+    <div id="palette" class="palette hidden" role="dialog" aria-label="Command palette">
+      <input id="palette-input" type="text" placeholder="Search places, rooms, findings…" autocomplete="off" spellcheck="false" />
+      <ul id="palette-results" role="listbox"></ul>
+      <div class="palette-foot"><kbd>↑</kbd><kbd>↓</kbd> move <kbd>↵</kbd> go <kbd>esc</kbd> close</div>
     </div>
 
-    <!-- Pathfinding Navigation Box -->
-    <div class="pt-2 border-t border-slate-800/80 flex flex-col gap-2">
-      <div class="text-[11px] text-slate-400 flex justify-between font-mono">
-        <span>A* Waypoint Distance:</span>
-        <span id="route-distance" class="text-cyan-400 font-bold">2.4 m</span>
-      </div>
-      <button id="btn-navigate" class="w-full py-2 px-3 rounded-xl bg-gradient-to-r from-cyan-500 to-indigo-600 hover:from-cyan-400 hover:to-indigo-500 text-white font-bold text-xs transition-all shadow-lg shadow-cyan-500/25 flex items-center justify-center gap-2">
-        <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="3 11 22 2 13 21 11 13 3 11"/></svg>
-        Generate Waypoint Path
-      </button>
-      <button id="btn-clear-path" class="w-full py-1.5 px-3 rounded-xl bg-slate-800/80 hover:bg-slate-700/80 text-slate-300 font-semibold text-xs transition-all">
-        Clear Waypoint Path
-      </button>
-    </div>
+    <div id="toast" class="toast hidden"></div>
 
-    <!-- Laser Distance Measurement Tool -->
-    <div class="pt-2 border-t border-slate-800/80 flex flex-col gap-1.5">
-      <div class="flex items-center justify-between text-xs font-bold text-slate-200">
-        <span class="flex items-center gap-1.5">
-          <svg class="w-3.5 h-3.5 text-pink-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-          Laser Measurement
-        </span>
-        <span id="measure-badge" class="text-[10px] font-mono text-slate-400">Idle</span>
-      </div>
-      <button id="btn-measure" class="w-full py-2 px-3 rounded-xl bg-slate-800/90 hover:bg-slate-700 text-pink-300 border border-pink-500/30 font-bold text-xs transition-all flex items-center justify-center gap-2">
-        📐 Measure Distance in 3D
-      </button>
-      <div id="measure-result" class="text-[11px] font-mono text-pink-400 text-center font-bold hidden">
-        Distance: <span id="measure-value">0.00 m</span>
-      </div>
-    </div>
-  </aside>
-
-  <!-- Bottom-Right 2D LiDAR Spatial Radar (Minimap) -->
-  <div class="absolute bottom-6 right-6 pointer-events-auto backdrop-blur-xl bg-slate-900/90 border border-slate-700/60 rounded-2xl p-3 shadow-2xl z-20 flex flex-col gap-2">
-    <div class="flex items-center justify-between text-[11px] font-bold text-slate-300 px-1">
-      <span class="flex items-center gap-1.5">
-        <svg class="w-3.5 h-3.5 text-cyan-400 animate-spin" style="animation-duration: 4s;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><path d="M12 2a10 10 0 0 1 10 10"/></svg>
-        LiDAR Spatial Radar
-      </span>
-      <span class="text-[10px] text-emerald-400 font-mono font-bold">Scanning</span>
-    </div>
-    <div class="relative w-48 h-48 rounded-xl bg-slate-950/90 border border-slate-800 overflow-hidden shadow-inner">
-      <canvas id="minimap-canvas" width="192" height="192" class="w-full h-full"></canvas>
-    </div>
-  </div>
-
-  <!-- Bottom Controls Hint Box -->
-  <div class="absolute bottom-6 left-6 pointer-events-none z-20 hidden md:flex items-center gap-3 backdrop-blur-md bg-slate-900/80 border border-slate-800/80 rounded-xl px-4 py-2.5 text-xs text-slate-300 font-mono shadow-xl">
-    <span class="flex items-center gap-1"><kbd class="px-1.5 py-0.5 rounded bg-slate-800 text-cyan-400 border border-slate-700 font-bold">W</kbd><kbd class="px-1.5 py-0.5 rounded bg-slate-800 text-cyan-400 border border-slate-700 font-bold">A</kbd><kbd class="px-1.5 py-0.5 rounded bg-slate-800 text-cyan-400 border border-slate-700 font-bold">S</kbd><kbd class="px-1.5 py-0.5 rounded bg-slate-800 text-cyan-400 border border-slate-700 font-bold">D</kbd> Walk</span>
-    <span>•</span>
-    <span>Click screen to Lock Look</span>
-    <span>•</span>
-    <span><kbd class="px-1.5 py-0.5 rounded bg-slate-800 text-slate-200 border border-slate-700">SPACE</kbd> Dollhouse</span>
-    <span>•</span>
-    <span><kbd class="px-1.5 py-0.5 rounded bg-slate-800 text-slate-200 border border-slate-700">ESC</kbd> Unlock Cursor</span>
-  </div>
-
-  <!-- POI Detail Modal -->
-  <div id="poi-modal" class="absolute inset-0 m-auto w-88 max-w-sm h-fit backdrop-blur-2xl bg-slate-900/95 border border-cyan-500/50 rounded-2xl p-5 shadow-2xl z-30 hidden transition-all duration-300">
-    <div class="flex items-start justify-between">
-      <div class="flex items-center gap-3">
-        <div id="modal-icon" class="w-9 h-9 rounded-xl bg-cyan-500/20 text-cyan-400 flex items-center justify-center font-bold text-lg border border-cyan-500/30">
-          📍
-        </div>
-        <div>
-          <h3 id="modal-title" class="text-sm font-extrabold text-white">Workstation Alpha</h3>
-          <span id="modal-category" class="text-[10px] text-cyan-400 font-mono uppercase tracking-wider font-bold">Juspay HyperSDK Node</span>
-        </div>
-      </div>
-      <button id="modal-close" class="text-slate-400 hover:text-white p-1 rounded-lg">
-        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
-      </button>
-    </div>
-    <p id="modal-desc" class="text-xs text-slate-300 mt-3 leading-relaxed">
-      Primary developer workstation featuring 27" monitor, mechanical keyboard, and laptop processing node.
-    </p>
-
-    <!-- Juspay Commerce Simulation Box -->
-    <div id="juspay-box" class="mt-3 p-3 rounded-xl bg-indigo-950/40 border border-indigo-500/30 flex items-center justify-between">
-      <div>
-        <div class="text-[10px] font-mono text-indigo-400 font-bold uppercase tracking-wider">Juspay Spatial Commerce</div>
-        <div class="text-xs font-bold text-white mt-0.5">Desk Node Booking: <span class="text-emerald-400">₹450 / day</span></div>
-      </div>
-      <button id="btn-juspay-pay" class="px-3 py-1.5 rounded-lg bg-indigo-500 hover:bg-indigo-400 text-white font-bold text-xs transition-all shadow-lg shadow-indigo-500/30">
-        Tap to Pay
-      </button>
-    </div>
-
-    <div class="mt-4 pt-3 border-t border-slate-800 flex items-center justify-between text-[11px] font-mono text-slate-400">
-      <span>Spatial Vector $[X, Y, Z]$:</span>
-      <span id="modal-coords" class="text-cyan-400 font-bold">[-0.45, 0.85, -2.05]</span>
-    </div>
-    <button id="modal-nav-btn" class="w-full mt-3 py-2 rounded-xl bg-gradient-to-r from-cyan-500 to-indigo-600 hover:from-cyan-400 hover:to-indigo-500 text-white font-bold text-xs transition-all shadow-lg shadow-cyan-500/25">
-      Plot Shortest A* Walkway Here
-    </button>
-  </div>
-
-  <!-- Click to Enter Lock Overlay -->
-  <div id="click-overlay" class="absolute inset-0 bg-slate-950/40 backdrop-blur-sm z-10 flex flex-col items-center justify-center cursor-pointer transition-opacity duration-300">
-    <div class="p-6 rounded-2xl bg-slate-900/90 border border-slate-700/80 shadow-2xl text-center max-w-sm flex flex-col items-center gap-3">
-      <div class="w-12 h-12 rounded-2xl bg-cyan-500/20 text-cyan-400 border border-cyan-500/30 flex items-center justify-center shadow-lg shadow-cyan-500/20">
-        <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8"/></svg>
-      </div>
-      <div>
-        <h3 class="font-extrabold text-white text-base tracking-tight">Enter 3D Digital Twin</h3>
-        <p class="text-xs text-slate-400 mt-1">Click anywhere to lock pointer and roam freely using WASD & Mouse controls.</p>
-      </div>
-      <span class="text-[11px] font-mono text-cyan-400 px-3 py-1 rounded-full bg-cyan-500/10 border border-cyan-500/20 font-bold">Click to Roam</span>
-    </div>
-  </div>
-
-  <!-- Upload & Reconstruct Modal -->
-  <div id="upload-modal" class="absolute inset-0 m-auto w-96 max-w-md h-fit backdrop-blur-2xl bg-slate-900/95 border border-emerald-500/50 rounded-2xl p-6 shadow-2xl z-40 hidden transition-all duration-300">
-    <div class="flex items-start justify-between pb-3 border-b border-slate-800">
-      <div class="flex items-center gap-3">
-        <div class="w-10 h-10 rounded-xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center font-bold text-lg border border-emerald-500/30">
-          📤
-        </div>
-        <div>
-          <h3 class="text-sm font-extrabold text-white">Upload Indoor Capture</h3>
-          <p class="text-[10px] text-slate-400 font-mono">Convert Photos or MP4 Video into 3D Splats</p>
-        </div>
-      </div>
-      <button id="upload-modal-close" class="text-slate-400 hover:text-white p-1 rounded-lg">
-        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
-      </button>
-    </div>
-
-    <!-- Rate Limiter Notice Box -->
-    <div class="mt-3 p-3 rounded-xl bg-slate-950/80 border border-slate-800 flex items-center justify-between">
-      <div class="flex items-center gap-2">
-        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-        <span class="text-xs text-slate-300 font-medium">Session Quota:</span>
-      </div>
-      <span id="quota-badge" class="px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-400 text-[11px] font-mono font-extrabold border border-emerald-500/30">3 of 3 Available</span>
-    </div>
-
-    <!-- Drag & Drop Zone -->
-    <div id="drop-zone" class="mt-3 border-2 border-dashed border-slate-700 hover:border-emerald-500/60 rounded-xl p-6 text-center cursor-pointer transition-all bg-slate-950/40">
-      <input type="file" id="file-input" accept="image/*,video/mp4" class="hidden" />
-      <div class="flex flex-col items-center gap-2">
-        <svg class="w-8 h-8 text-slate-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
-        <span class="text-xs text-slate-200 font-bold">Click to select Photo or MP4 video</span>
-        <span class="text-[10px] text-slate-400 font-mono">Accepts JPG, PNG or MP4 (Max 50MB)</span>
+    <div id="boot">
+      <div class="boot-inner">
+        <div class="boot-mark"></div>
+        <div class="boot-title">Luna</div>
+        <div class="boot-stage" id="boot-stage">opening package</div>
+        <pre id="boot-error" class="hidden"></pre>
       </div>
     </div>
 
-    <!-- Processing Progress Status -->
-    <div id="upload-progress-box" class="mt-4 hidden space-y-2">
-      <div class="flex items-center justify-between text-xs font-mono">
-        <span id="progress-status-text" class="text-emerald-400 font-bold">Decoding frames...</span>
-        <span id="progress-pct" class="text-slate-400">0%</span>
-      </div>
-      <div class="w-full h-2 rounded-full bg-slate-800 overflow-hidden">
-        <div id="progress-bar-fill" class="h-full bg-gradient-to-r from-emerald-500 to-cyan-400 transition-all duration-300" style="width: 0%"></div>
-      </div>
-    </div>
-
-    <div class="mt-4 pt-3 border-t border-slate-800/80 text-[10px] text-slate-500 leading-relaxed font-mono">
-      • Client-side Laplacian sharpness gate filters motion-blurred frames.<br>
-      • Depth disparity projection synthesizes 45k+ 3D Gaussian splat particles.<br>
-      • Maximum 3 conversions per session to preserve browser memory.
-    </div>
-  </div>
-
-  <script type="module" src="./src/main.js"></script>
-</body>
+    <script type="module" src="/src/main.js"></script>
+  </body>
 </html>

@@ -1,17 +1,26 @@
 {
-  "name": "namma-space-digital-twin",
-  "version": "1.0.0",
-  "description": "High-fidelity 3D spatial digital twin & indoor navigation engine for Namma Space (Techfest IIT Bombay x Juspay)",
+  "name": "luna-twin",
+  "version": "1.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Luna: a measurable, walkable, auditable indoor twin built from a phone capture",
   "scripts": {
-    "dev": "vite",
+    "dev": "vite --host 0.0.0.0",
     "build": "vite build",
-    "preview": "vite preview"
+    "preview": "vite preview --host 0.0.0.0",
+    "test": "node --test test/",
+    "pipeline": "PYTHONPATH=python python3 -m luna.cli",
+    "fixture": "PYTHONPATH=python python3 -m luna.cli build --fixture --out packages/fixture-studio"
   },
   "dependencies": {
-    "three": "^0.170.0",
-    "lucide": "^0.460.0"
+    "@recast-navigation/generators": "^0.44.0",
+    "@recast-navigation/three": "^0.44.0",
+    "@sparkjsdev/spark": "^2.4.0",
+    "recast-navigation": "^0.44.0",
+    "three": "^0.187.0",
+    "three-mesh-bvh": "^0.10.0"
   },
   "devDependencies": {
-    "vite": "^6.0.1"
+    "vite": "^6.4.1"
   }
 }
