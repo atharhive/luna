@@ -1,0 +1,825 @@
+{
+  "schema": "luna.structure/1",
+  "units": "m",
+  "bounds": {
+    "min": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "max": [
+      9.0,
+      2.9,
+      6.0
+    ]
+  },
+  "levels": [
+    {
+      "id": "L0",
+      "name": "Studio floor",
+      "elevation": 0.0
+    },
+    {
+      "id": "L1",
+      "name": "Storage platform",
+      "elevation": 0.18
+    }
+  ],
+  "rooms": [
+    {
+      "id": "studio",
+      "name": "Studio",
+      "level": "L0",
+      "ceiling": 2.9,
+      "polygon": [
+        [
+          0.075,
+          0.075
+        ],
+        [
+          5.525,
+          0.075
+        ],
+        [
+          5.525,
+          3.4
+        ],
+        [
+          8.925,
+          3.4
+        ],
+        [
+          8.925,
+          5.925
+        ],
+        [
+          0.075,
+          5.925
+        ]
+      ]
+    },
+    {
+      "id": "storage",
+      "name": "Storage",
+      "level": "L1",
+      "ceiling": 2.9,
+      "polygon": [
+        [
+          5.675,
+          0.075
+        ],
+        [
+          8.925,
+          0.075
+        ],
+        [
+          8.925,
+          3.325
+        ],
+        [
+          5.675,
+          3.325
+        ]
+      ]
+    },
+    {
+      "id": "alcove",
+      "name": "Alcove",
+      "level": "L0",
+      "ceiling": 2.9,
+      "polygon": [
+        [
+          5.675,
+          3.4
+        ],
+        [
+          8.925,
+          3.4
+        ],
+        [
+          8.925,
+          5.925
+        ],
+        [
+          5.675,
+          5.925
+        ]
+      ]
+    }
+  ],
+  "walls": [
+    {
+      "id": "w-south",
+      "a": [
+        0.0,
+        0.0
+      ],
+      "b": [
+        9.0,
+        0.0
+      ],
+      "height": 2.9,
+      "thickness": 0.15,
+      "openings": [
+        {
+          "id": "d-main",
+          "type": "door",
+          "centre": 2.0,
+          "width": 0.92,
+          "height": 2.1,
+          "sill": 0.0
+        }
+      ]
+    },
+    {
+      "id": "w-east",
+      "a": [
+        9.0,
+        0.0
+      ],
+      "b": [
+        9.0,
+        6.0
+      ],
+      "height": 2.9,
+      "thickness": 0.15,
+      "openings": []
+    },
+    {
+      "id": "w-north",
+      "a": [
+        9.0,
+        6.0
+      ],
+      "b": [
+        0.0,
+        6.0
+      ],
+      "height": 2.9,
+      "thickness": 0.15,
+      "openings": []
+    },
+    {
+      "id": "w-west",
+      "a": [
+        0.0,
+        6.0
+      ],
+      "b": [
+        0.0,
+        0.0
+      ],
+      "height": 2.9,
+      "thickness": 0.15,
+      "openings": []
+    },
+    {
+      "id": "w-partition",
+      "a": [
+        5.6,
+        0.0
+      ],
+      "b": [
+        5.6,
+        3.4
+      ],
+      "height": 2.9,
+      "thickness": 0.15,
+      "openings": [
+        {
+          "id": "d-side",
+          "type": "door",
+          "centre": 2.4,
+          "width": 0.71,
+          "height": 2.05,
+          "sill": 0.18
+        }
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "id": "desk",
+      "label": "Desk",
+      "category": "furniture",
+      "box": {
+        "centre": [
+          2.1,
+          0.375,
+          1.35
+        ],
+        "size": [
+          1.6,
+          0.75,
+          0.75
+        ],
+        "yaw": 0.0
+      },
+      "footprint": [
+        [
+          1.3,
+          0.9750000000000001
+        ],
+        [
+          2.9000000000000004,
+          0.9750000000000001
+        ],
+        [
+          2.9000000000000004,
+          1.725
+        ],
+        [
+          1.3,
+          1.725
+        ]
+      ],
+      "base": 0.0
+    },
+    {
+      "id": "chair-a",
+      "label": "Task chair",
+      "category": "furniture",
+      "box": {
+        "centre": [
+          2.1,
+          0.475,
+          2.15
+        ],
+        "size": [
+          0.52,
+          0.95,
+          0.52
+        ],
+        "yaw": 0.0
+      },
+      "footprint": [
+        [
+          1.84,
+          1.89
+        ],
+        [
+          2.3600000000000003,
+          1.89
+        ],
+        [
+          2.3600000000000003,
+          2.41
+        ],
+        [
+          1.84,
+          2.41
+        ]
+      ],
+      "base": 0.0
+    },
+    {
+      "id": "chair-b",
+      "label": "Guest chair",
+      "category": "furniture",
+      "box": {
+        "centre": [
+          3.05,
+          0.46,
+          1.55
+        ],
+        "size": [
+          0.5,
+          0.92,
+          0.5
+        ],
+        "yaw": 0.0
+      },
+      "footprint": [
+        [
+          2.8,
+          1.3
+        ],
+        [
+          3.3,
+          1.3
+        ],
+        [
+          3.3,
+          1.8
+        ],
+        [
+          2.8,
+          1.8
+        ]
+      ],
+      "base": 0.0
+    },
+    {
+      "id": "cabinet",
+      "label": "Storage cabinet",
+      "category": "furniture",
+      "box": {
+        "centre": [
+          4.47,
+          0.85,
+          2.0
+        ],
+        "size": [
+          0.55,
+          1.7,
+          1.5
+        ],
+        "yaw": 0.0
+      },
+      "footprint": [
+        [
+          4.194999999999999,
+          1.25
+        ],
+        [
+          4.745,
+          1.25
+        ],
+        [
+          4.745,
+          2.75
+        ],
+        [
+          4.194999999999999,
+          2.75
+        ]
+      ],
+      "base": 0.0
+    },
+    {
+      "id": "cot",
+      "label": "Camp cot",
+      "category": "furniture",
+      "box": {
+        "centre": [
+          1.2,
+          0.275,
+          4.9
+        ],
+        "size": [
+          1.9,
+          0.55,
+          0.9
+        ],
+        "yaw": 0.0
+      },
+      "footprint": [
+        [
+          0.25,
+          4.45
+        ],
+        [
+          2.15,
+          4.45
+        ],
+        [
+          2.15,
+          5.3500000000000005
+        ],
+        [
+          0.25,
+          5.3500000000000005
+        ]
+      ],
+      "base": 0.0
+    },
+    {
+      "id": "whiteboard",
+      "label": "Whiteboard",
+      "category": "equipment",
+      "box": {
+        "centre": [
+          2.8,
+          0.55,
+          5.9
+        ],
+        "size": [
+          1.8,
+          1.1,
+          0.06
+        ],
+        "yaw": 0.0
+      },
+      "footprint": [
+        [
+          1.9,
+          5.87
+        ],
+        [
+          3.6999999999999997,
+          5.87
+        ],
+        [
+          3.6999999999999997,
+          5.930000000000001
+        ],
+        [
+          1.9,
+          5.930000000000001
+        ]
+      ],
+      "base": 0.0
+    },
+    {
+      "id": "printer",
+      "label": "Printer",
+      "category": "equipment",
+      "box": {
+        "centre": [
+          8.55,
+          0.5549999999999999,
+          0.55
+        ],
+        "size": [
+          0.6,
+          0.75,
+          0.5
+        ],
+        "yaw": 0.0
+      },
+      "footprint": [
+        [
+          8.25,
+          0.30000000000000004
+        ],
+        [
+          8.850000000000001,
+          0.30000000000000004
+        ],
+        [
+          8.850000000000001,
+          0.8
+        ],
+        [
+          8.25,
+          0.8
+        ]
+      ],
+      "base": 0.18
+    },
+    {
+      "id": "rack",
+      "label": "Server rack",
+      "category": "equipment",
+      "box": {
+        "centre": [
+          6.55,
+          0.8799999999999999,
+          0.62
+        ],
+        "size": [
+          0.62,
+          1.4,
+          0.9
+        ],
+        "yaw": 0.0
+      },
+      "footprint": [
+        [
+          6.24,
+          0.16999999999999998
+        ],
+        [
+          6.859999999999999,
+          0.16999999999999998
+        ],
+        [
+          6.859999999999999,
+          1.07
+        ],
+        [
+          6.24,
+          1.07
+        ]
+      ],
+      "base": 0.18
+    },
+    {
+      "id": "cooler",
+      "label": "Water cooler",
+      "category": "facility",
+      "box": {
+        "centre": [
+          8.6,
+          0.525,
+          5.55
+        ],
+        "size": [
+          0.4,
+          1.05,
+          0.4
+        ],
+        "yaw": 0.0
+      },
+      "footprint": [
+        [
+          8.4,
+          5.35
+        ],
+        [
+          8.799999999999999,
+          5.35
+        ],
+        [
+          8.799999999999999,
+          5.75
+        ],
+        [
+          8.4,
+          5.75
+        ]
+      ],
+      "base": 0.0
+    },
+    {
+      "id": "extinguisher",
+      "label": "Fire extinguisher",
+      "category": "safety",
+      "box": {
+        "centre": [
+          0.32,
+          0.3,
+          3.2
+        ],
+        "size": [
+          0.24,
+          0.6,
+          0.24
+        ],
+        "yaw": 0.0
+      },
+      "footprint": [
+        [
+          0.2,
+          3.08
+        ],
+        [
+          0.44,
+          3.08
+        ],
+        [
+          0.44,
+          3.3200000000000003
+        ],
+        [
+          0.2,
+          3.3200000000000003
+        ]
+      ],
+      "base": 0.0
+    },
+    {
+      "id": "plant",
+      "label": "Planter",
+      "category": "furniture",
+      "box": {
+        "centre": [
+          0.55,
+          0.35,
+          0.55
+        ],
+        "size": [
+          0.42,
+          0.7,
+          0.42
+        ],
+        "yaw": 0.0
+      },
+      "footprint": [
+        [
+          0.3400000000000001,
+          0.3400000000000001
+        ],
+        [
+          0.76,
+          0.3400000000000001
+        ],
+        [
+          0.76,
+          0.76
+        ],
+        [
+          0.3400000000000001,
+          0.76
+        ]
+      ],
+      "base": 0.0
+    }
+  ],
+  "steps": [
+    {
+      "id": "step-storage",
+      "at": [
+        5.6,
+        0.18,
+        2.4
+      ],
+      "rise": 0.18,
+      "width": 0.71,
+      "from": "L0",
+      "to": "L1",
+      "note": "Threshold of the side door"
+    },
+    {
+      "id": "step-platform",
+      "at": [
+        8.2,
+        0.18,
+        3.4
+      ],
+      "rise": 0.18,
+      "width": 0.9,
+      "from": "L0",
+      "to": "L1",
+      "note": "Open edge of the raised platform, east of the ramp"
+    }
+  ],
+  "ramps": [
+    {
+      "id": "ramp-alcove",
+      "at": [
+        6.8,
+        0.09,
+        4.1
+      ],
+      "rise": 0.18,
+      "run": 1.4,
+      "width": 1.2
+    }
+  ],
+  "soffits": [
+    {
+      "id": "soffit-storage",
+      "at": [
+        6.55,
+        1.95,
+        1.5
+      ],
+      "clearance": 1.95,
+      "size": [
+        1.7,
+        0.95,
+        0.55
+      ]
+    }
+  ],
+  "pois": [
+    {
+      "id": "p-entrance",
+      "name": "Main entrance",
+      "category": "access",
+      "at": [
+        2.0,
+        1.0,
+        0.35
+      ],
+      "aliases": [
+        "door",
+        "entry",
+        "exit"
+      ],
+      "note": "0.92 m clear opening"
+    },
+    {
+      "id": "p-desk",
+      "name": "Workstation Alpha",
+      "category": "work",
+      "at": [
+        2.1,
+        0.78,
+        1.35
+      ],
+      "aliases": [
+        "desk",
+        "computer"
+      ],
+      "note": "Built-in desk, 1.6 m"
+    },
+    {
+      "id": "p-extinguisher",
+      "name": "Fire extinguisher",
+      "category": "safety",
+      "at": [
+        0.32,
+        0.32,
+        3.2
+      ],
+      "aliases": [
+        "extinguisher",
+        "fire"
+      ],
+      "note": "Wall mounted, 0.6 m"
+    },
+    {
+      "id": "p-firstaid",
+      "name": "First aid kit",
+      "category": "safety",
+      "at": [
+        0.18,
+        1.45,
+        2.1
+      ],
+      "aliases": [
+        "first aid",
+        "medical"
+      ],
+      "note": "West wall"
+    },
+    {
+      "id": "p-whiteboard",
+      "name": "Planning board",
+      "category": "work",
+      "at": [
+        2.8,
+        1.55,
+        5.82
+      ],
+      "aliases": [
+        "whiteboard",
+        "board"
+      ],
+      "note": "1.8 m magnetic board"
+    },
+    {
+      "id": "p-cooler",
+      "name": "Water cooler",
+      "category": "facility",
+      "at": [
+        8.6,
+        0.55,
+        5.55
+      ],
+      "aliases": [
+        "water",
+        "drinking"
+      ],
+      "note": "Alcove"
+    },
+    {
+      "id": "p-rack",
+      "name": "Server rack",
+      "category": "equipment",
+      "at": [
+        6.55,
+        0.7,
+        0.62
+      ],
+      "aliases": [
+        "server",
+        "rack",
+        "network"
+      ],
+      "note": "Storage platform"
+    },
+    {
+      "id": "p-printer",
+      "name": "Printer",
+      "category": "equipment",
+      "at": [
+        8.55,
+        0.38,
+        0.55
+      ],
+      "aliases": [
+        "print",
+        "scanner"
+      ],
+      "note": "Storage platform"
+    },
+    {
+      "id": "p-storage",
+      "name": "Storage room",
+      "category": "room",
+      "at": [
+        7.6,
+        0.18,
+        2.2
+      ],
+      "aliases": [
+        "store",
+        "back room"
+      ],
+      "note": "Raised 0.18 m"
+    },
+    {
+      "id": "p-alcove",
+      "name": "Break alcove",
+      "category": "room",
+      "at": [
+        7.2,
+        0.0,
+        4.8
+      ],
+      "aliases": [
+        "break",
+        "lounge"
+      ],
+      "note": "Open to the studio"
+    }
+  ],
+  "provenance": {
+    "kind": "fixture",
+    "synthetic": true,
+    "note": "Procedurally authored test twin. Not a capture, not a reconstruction."
+  }
+}
